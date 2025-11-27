@@ -1,0 +1,39 @@
+<label for="distmax">
+    <input type="text"
+    id="dmax"
+    [(ngModel)]="dmax">
+</label>
+
+<h4>Basic mat-select</h4>
+<mat-form-field>
+  <mat-label>Favorite food</mat-label>
+  <mat-select [(ngModel)]="currentIndex" >
+    @for (user of users; track currentIndex) {
+      <mat-option [value]="user.id">{{user.name}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<div>
+    
+    <button (click)="calcularDistancia(this.currentIndex)">calcular</button>
+</div>
+
+<p>distancia:
+    {{this.dtot}}
+</p>
+<div class="col-md-6">
+    <h4>Usuari</h4>
+    <ul class="list-group">
+      @for (user of users; track user.id; let i = $index) {
+      <li
+        
+      >
+        {{ user.name }}
+        {{ user.address.geo.lat }}
+      </li>
+      }
+    </ul>
+
+   
+  </div>

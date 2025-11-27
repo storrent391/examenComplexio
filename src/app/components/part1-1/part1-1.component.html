@@ -1,0 +1,10 @@
+<tr *ngFor="let post of posts | paginate:{ itemsPerPage:10, currentPage:page}"
+ >
+   <td>{{ post.id }}</td> 
+      <td>{{ post.userId }}  </td>
+      <td>{{ post.description }}</td>
+      <td>{{ post.body }}</td>
+</tr>
+
+
+<pagination-controls (pageChange)="page = $event" previousLabel="Anterior" nextLabel="Siguiente"></pagination-controls>
