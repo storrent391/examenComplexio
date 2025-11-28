@@ -1,0 +1,55 @@
+<div class="container">
+
+  <h2>Registrar usuari (GoRest)</h2>
+
+  <!-- FORMULARI -->
+  <form (ngSubmit)="createUser()">
+
+    <div class="form-group">
+      <label>Nom:</label>
+      <input type="text" [(ngModel)]="user.name" name="name" />
+    </div>
+
+    <div class="form-group">
+      <label>Gènere:</label>
+      <select [(ngModel)]="user.gender" name="gender">
+        <option value="">Selecciona una opció</option>
+        <option value="male">Home</option>
+        <option value="female">Dona</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="user.email" name="email" />
+    </div>
+
+    <div class="form-group">
+      <label>Status:</label>
+      <select [(ngModel)]="user.status" name="status">
+        <option value="">Selecciona una opció</option>
+        <option value="active">Actiu</option>
+        <option value="inactive">Inactiu</option>
+      </select>
+    </div>
+
+    <button type="submit">Crear usuari</button>
+  </form>
+
+  <!-- ERROR -->
+  <div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+  </div>
+
+  <!-- MOSTRAR RESULTAT -->
+  <div *ngIf="createdUser" class="result-box">
+    <h3>Usuari creat correctament</h3>
+
+    <p><b>ID:</b> {{ createdUser.id }}</p>
+    <p><b>Nom:</b> {{ createdUser.name }}</p>
+    <p><b>Email:</b> {{ createdUser.email }}</p>
+    <p><b>Gènere:</b> {{ createdUser.gender }}</p>
+    <p><b>Status:</b> {{ createdUser.status }}</p>
+  </div>
+
+</div>
